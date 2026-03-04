@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Secrets — never commit
+.env
+
+# Temporary Claude Code working files
+tmpclaude-*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

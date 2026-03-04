@@ -1,0 +1,303 @@
+SFMC Journey Agent — Sample Campaign Briefs
+============================================================
+10 prompts ordered roughly by complexity.
+Prompts 6-10 are very high complexity (full-funnel / multi-split).
+All DE names, email names, and SMS assets match what exists in this BU.
+============================================================
+
+
+── MODERATE COMPLEXITY ──────────────────────────────────────────────────────
+
+
+1. BIRTHDAY CAMPAIGN
+---------------------
+Create a birthday journey called "Birthday Wishes 2025".
+Use the Birthday_list data extension.
+Wait until the contact's Birthday date field, then send the Birthday_email
+with subject "Happy Birthday — here's a gift from us 🎁".
+The journey should allow multiple entries.
+
+
+2. EVENT REMINDER CAMPAIGN
+----------------------------
+Create an event reminder journey called "Event Countdown 2025".
+Use the Event_Journey data extension.
+Send the Event_email (subject: "Your event is tomorrow — see you there!")
+1 day before the Event_date field.
+Description: "Pre-event 1-day reminder for all registered attendees."
+
+
+3. WELCOME ENGAGEMENT DRIP
+----------------------------
+Create an engagement journey called "Welcome Offer Drip".
+Use the Welcome_Contacts DE.
+Send the Welcome Contacts email first (subject: "Welcome — let's get started").
+Wait 3 days.
+If the contact opened the email, end the journey (they're engaged).
+If they didn't open, send the Reminder_email (subject: "Did you miss this?").
+Split on opens.
+
+
+4. SMS QUICK WIN
+-----------------
+Create an SMS journey called "Flash Sale SMS".
+Use the SM_Mobile data extension (SMS variant).
+Use SMS asset ID 179408, name it "Flash Sale SMS Send".
+Wait 1 minute after sending.
+Description: "Immediate SMS blast for flash sale announcement."
+
+
+5. THREE-DAY OFFER SEQUENCE
+-----------------------------
+Build a simple journey called "3-Day Offer Sequence".
+Use the Welcome_Contacts DE (3-day special offer event definition).
+Send the Offer_email first with subject "Exclusive: 20% off — today only".
+Wait 3 days.
+Then send the Reminder-Offer_email with subject "Last chance: your 20% discount expires tonight".
+
+
+── VERY HIGH COMPLEXITY ─────────────────────────────────────────────────────
+
+
+6. FULL-FUNNEL PRODUCT ADOPTION CAMPAIGN
+------------------------------------------
+Journey name: "SaaS Onboarding Full Funnel 2025"
+DE: Welcome_Contacts
+Split on: opens
+
+Build a full-funnel journey (8 emails, 7 waits, 2 engagement splits, 2 joins):
+
+Email 1 — Welcome Contacts email, subject: "Welcome aboard — your account is ready"
+Wait 1: 2 days
+
+Split 1 — did they open Email 1?
+
+  YES branch:
+    Email 2 — Offer_email, subject: "Unlock your first feature — quick 2-min guide"
+    Wait 2: 3 days
+    → JOIN 1
+
+  NO branch:
+    Email 4 — Reminder_email, subject: "Still there? Your account is waiting"
+    Wait 3: 1 day
+    → JOIN 1
+
+JOIN 1:
+    Email 3 — Event_email, subject: "Here's what you can do this week"
+    Wait 4: 4 days
+
+Split 2 — did they open Email 3?
+
+  YES branch:
+    Email 5 — Reminder-Offer_email, subject: "You're on a roll — here's an exclusive upgrade offer"
+    Wait 5: 2 days
+    → JOIN 2
+
+  NO branch:
+    Wait 6: 1 day
+    Email 7 — Birthday_email, subject: "We miss you — come back and see what's new"
+    → JOIN 2
+
+JOIN 2:
+    Email 6 — Offer_email, subject: "Final step: complete your setup and claim your bonus"
+    Wait 7: 5 days
+    Email 8 — Welcome Contacts email, subject: "You're all set — thank you for being with us"
+
+Description: "End-to-end SaaS onboarding funnel with engagement-based branching and two join points."
+
+
+7. E-COMMERCE RE-ENGAGEMENT FUNNEL
+-------------------------------------
+Journey name: "E-Commerce Re-Engagement Funnel"
+DE: Welcome_Contacts (Reminder email_G + 3-day special offer event definition)
+Split on: clicks
+
+Full-funnel journey:
+
+Email 1 — Offer_email, subject: "We saved your cart — complete your purchase"
+Wait 1: 1 day
+
+Split 1 — did they click Email 1?
+
+  YES branch (clicked → considered converting):
+    Email 2 — Event_email, subject: "Order confirmed — what's next?"
+    Wait 2: 2 days
+    → JOIN 1
+
+  NO branch (didn't click → nudge harder):
+    Email 4 — Reminder-Offer_email, subject: "Your cart expires in 24 hours"
+    Wait 3: 1 day
+    → JOIN 1
+
+JOIN 1:
+    Email 3 — Welcome Contacts email, subject: "A thank-you gift inside — just for you"
+    Wait 4: 3 days
+
+Split 2 — did they click Email 3?
+
+  YES branch:
+    Email 5 — Birthday_email, subject: "You're a VIP — here's early access to our sale"
+    Wait 5: 3 days
+    → JOIN 2
+
+  NO branch:
+    Wait 6: 2 days
+    Email 7 — Reminder_email, subject: "One last thing before we say goodbye"
+    → JOIN 2
+
+JOIN 2:
+    Email 6 — Offer_email, subject: "Your loyalty reward is ready to redeem"
+    Wait 7: 7 days
+    Email 8 — Reminder-Offer_email, subject: "Thanks for being a valued customer"
+
+Description: "Full re-engagement and loyalty funnel for lapsed e-commerce contacts, click-based splits."
+
+
+8. B2B LEAD NURTURE WITH MULTI-TOUCH SCORING
+----------------------------------------------
+Journey name: "B2B Lead Nurture Multi-Touch"
+DE: Webinar_Registrants
+Split on: opens
+
+Full-funnel 8-email journey treating webinar registrants as top-of-funnel leads:
+
+Email 1 — Event_email, subject: "Thanks for registering — here's your access link"
+Wait 1: 1 day
+
+Split 1 — opened confirmation?
+
+  YES (engaged registrant):
+    Email 2 — Offer_email, subject: "Exclusive: post-webinar resources just for you"
+    Wait 2: 2 days
+    → JOIN 1
+
+  NO (didn't open):
+    Email 4 — Reminder_email, subject: "Don't miss the webinar — starts in 1 hour"
+    Wait 3: 12 hours (use HOURS as unit, duration=12)
+    → JOIN 1
+
+JOIN 1:
+    Email 3 — Welcome Contacts email, subject: "Key takeaways from today's session"
+    Wait 4: 3 days
+
+Split 2 — opened the recap?
+
+  YES (high-intent):
+    Email 5 — Birthday_email, subject: "Book a 1:1 demo — limited slots available"
+    Wait 5: 2 days
+    → JOIN 2
+
+  NO (cooling off):
+    Wait 6: 1 day
+    Email 7 — Reminder-Offer_email, subject: "Still thinking it over? Read the case study"
+    → JOIN 2
+
+JOIN 2:
+    Email 6 — Offer_email, subject: "Special offer for webinar attendees — 30% off onboarding"
+    Wait 7: 5 days
+    Email 8 — Event_email, subject: "Final word from our team — we'd love to work with you"
+
+Description: "B2B post-webinar lead nurture with urgency-based re-engagement and a demo CTA."
+
+
+9. LOYALTY ANNIVERSARY FULL FUNNEL
+-------------------------------------
+Journey name: "Loyalty Anniversary Full Funnel"
+DE: Birthday_list (uses Birthday date attribute for entry timing)
+
+Wait until 7 days BEFORE the Birthday date field, then run this sequence:
+
+... Actually, since this requires a date-triggered entry AND complex branching
+(which isn't supported in a single journey type), simplify to a full_funnel
+using Birthday_list DE and offset_days for the wait, but build the body as
+a full-funnel email sequence:
+
+Journey name: "Member Anniversary Campaign"
+DE: Welcome_Contacts
+Split on: opens
+
+Email 1 — Birthday_email, subject: "It's your anniversary with us — thank you!"
+Wait 1: 1 day
+
+Split 1 — opened?
+
+  YES:
+    Email 2 — Offer_email, subject: "Your anniversary reward: 25% off this weekend"
+    Wait 2: 2 days
+    → JOIN 1
+
+  NO:
+    Email 4 — Reminder_email, subject: "A special gift is waiting for you"
+    Wait 3: 1 day
+    → JOIN 1
+
+JOIN 1:
+    Email 3 — Welcome Contacts email, subject: "Here's what you've unlocked this year"
+    Wait 4: 3 days
+
+Split 2 — opened?
+
+  YES:
+    Email 5 — Event_email, subject: "Members-only event — RSVP by Friday"
+    Wait 5: 2 days
+    → JOIN 2
+
+  NO:
+    Wait 6: 1 day
+    Email 7 — Reminder-Offer_email, subject: "Your reward expires in 48 hours"
+    → JOIN 2
+
+JOIN 2:
+    Email 6 — Birthday_email, subject: "One more year of doing this together — cheers!"
+    Wait 7: 4 days
+    Email 8 — Offer_email, subject: "See you next year — here's a parting gift"
+
+Description: "Annual loyalty anniversary campaign with progressive reward escalation and urgency nudges."
+
+
+10. ENTERPRISE ONBOARDING + EXPANSION PLAY
+-------------------------------------------
+Journey name: "Enterprise Onboarding & Expansion 2025"
+DE: Welcome_Contacts (3-day special offer event key)
+Split on: opens
+
+This is your deepest funnel — new enterprise customers moving from activation
+through expansion and renewal.
+
+Email 1 — Welcome Contacts email, subject: "Welcome to the platform — your enterprise setup guide"
+Wait 1: 3 days
+
+Split 1 — opened the setup guide?
+
+  YES (activated):
+    Email 2 — Event_email, subject: "You're live — here are 3 power-user tips"
+    Wait 2: 5 days
+    → JOIN 1
+
+  NO (stuck in onboarding):
+    Email 4 — Reminder_email, subject: "Need help with setup? Our team is standing by"
+    Wait 3: 2 days
+    → JOIN 1
+
+JOIN 1:
+    Email 3 — Offer_email, subject: "30-day check-in: how are things going?"
+    Wait 4: 7 days
+
+Split 2 — opened the check-in?
+
+  YES (healthy customer):
+    Email 5 — Birthday_email, subject: "You're in the top 10% — here's an exclusive expansion offer"
+    Wait 5: 5 days
+    → JOIN 2
+
+  NO (at-risk customer):
+    Wait 6: 3 days
+    Email 7 — Reminder-Offer_email, subject: "We noticed you've been quiet — let's fix that"
+    → JOIN 2
+
+JOIN 2:
+    Email 6 — Event_email, subject: "Quarterly business review: your ROI report is ready"
+    Wait 7: 14 days
+    Email 8 — Offer_email, subject: "Renew early and lock in your rate — offer valid 30 days"
+
+Description: "End-to-end enterprise customer lifecycle — onboarding, activation, health check, expansion, and renewal."
